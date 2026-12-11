@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ccpxxppw36iar"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7p1mj"]
+
+[node name="Enemy" type="Node3D" unique_id=1252563301]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=2113497813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_7p1mj")
