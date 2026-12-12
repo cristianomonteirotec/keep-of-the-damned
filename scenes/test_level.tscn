@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2ry0p3oyvu0o"]
 
 [ext_resource type="PackedScene" uid="uid://ccpxxppw36iar" path="res://scenes/enemy.tscn" id="1_2venv"]
+[ext_resource type="PackedScene" uid="uid://c5w5x1jkxcgox" path="res://scenes/tower.tscn" id="2_paw1w"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3p835"]
 size = Vector3(20, 0.2, 12)
@@ -19,3 +20,6 @@ transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.866
 
 [node name="Enemy" parent="." unique_id=1252563301 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+
+[node name="Tower" parent="." unique_id=1956860797 instance=ExtResource("2_paw1w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
