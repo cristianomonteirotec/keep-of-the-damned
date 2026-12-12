@@ -12,3 +12,5 @@ func _process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = health - amount
 	print("Enemy HP: ", health)
+	if health <= 0:
+		queue_free()
