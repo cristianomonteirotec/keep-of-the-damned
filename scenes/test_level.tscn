@@ -21,5 +21,6 @@ transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.866
 [node name="Enemy" parent="." unique_id=1252563301 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
 
-[node name="Tower" parent="." unique_id=1956860797 instance=ExtResource("2_paw1w")]
+[node name="Tower" parent="." unique_id=1956860797 node_paths=PackedStringArray("enemy") instance=ExtResource("2_paw1w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+enemy = NodePath("../Enemy")

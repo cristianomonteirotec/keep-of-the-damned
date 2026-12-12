@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c5w5x1jkxcgox"]
 
+[ext_resource type="Script" uid="uid://cx2gftcryesln" path="res://scenes/tower.gd" id="1_2x682"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_7j8ug"]
 
 [node name="Tower" type="Node3D" unique_id=1956860797]
+script = ExtResource("1_2x682")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=2023914627]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 1.25, 0)
