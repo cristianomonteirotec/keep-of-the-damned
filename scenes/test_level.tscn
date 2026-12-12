@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://2ry0p3oyvu0o"]
 
-[ext_resource type="PackedScene" uid="uid://ccpxxppw36iar" path="res://scenes/enemy.tscn" id="1_2venv"]
+[ext_resource type="Script" uid="uid://clrpwf0kj4an8" path="res://scenes/test_level.gd" id="1_j6w7d"]
 [ext_resource type="PackedScene" uid="uid://c5w5x1jkxcgox" path="res://scenes/tower.tscn" id="2_paw1w"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3p835"]
 size = Vector3(20, 0.2, 12)
 
 [node name="TestLevel" type="Node3D" unique_id=1972235906]
+script = ExtResource("1_j6w7d")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1454107036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -18,9 +19,13 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=703737340]
 transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, 0, 0, 0)
 
-[node name="Enemy" parent="." unique_id=1252563301 instance=ExtResource("1_2venv")]
+[node name="Tower" parent="." unique_id=1956860797 instance=ExtResource("2_paw1w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="EnemySpawn" type="Marker3D" parent="." unique_id=596882936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
 
-[node name="Tower" parent="." unique_id=1956860797 node_paths=PackedStringArray("enemy") instance=ExtResource("2_paw1w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
-enemy = NodePath("../Enemy")
+[node name="SpawnTimer" type="Timer" parent="." unique_id=398396415]
+wait_time = 5.0
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

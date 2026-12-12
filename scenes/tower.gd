@@ -1,7 +1,9 @@
+class_name Tower
+
 extends Node3D
 
 @export var attack_range: float = 4.0
-@export var enemy: Enemy
+var enemy: Enemy
 
 var was_in_range: bool = false
 @export var attack_interval : float = 0.6
@@ -24,6 +26,3 @@ func _process(delta: float) -> void:
 	if in_range and cooldown_remaining <= 0.0:
 		enemy.take_damage(1)
 		cooldown_remaining = attack_interval
-	
-	if enemy == null:
-		return
