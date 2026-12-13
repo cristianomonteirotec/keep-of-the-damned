@@ -50,3 +50,9 @@ func _on_start_wave_button_pressed() -> void:
 	enemies_to_spawn = 3
 	spawn_enemy()
 	$SpawnTimer.start()
+	
+func _ready() -> void:
+	if OS.has_feature("android"):
+		var start_button := $HUD/StartWaveButton as Button
+		start_button.custom_minimum_size = Vector2(240, 72)
+		start_button.add_theme_font_size_override("font_size", 26)
