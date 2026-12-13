@@ -17,3 +17,6 @@ func take_damage(amount: int) -> void:
 	print("Enemy HP: ", health)
 	if health <= 0:
 		queue_free()
+
+func _ready() -> void:
+	add_to_group("enemies")

@@ -4,25 +4,30 @@ extends Node3D
 
 @export var attack_range: float = 4.0
 var enemy: Enemy
-
-var was_in_range: bool = false
 @export var attack_interval : float = 0.6
 var cooldown_remaining: float = 0.0
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(enemy):
-		return
-	
 	if cooldown_remaining > 0.0:
 		cooldown_remaining -= delta
 	
-	var distance: float = global_position.distance_to(enemy.global_position)
-	var in_range: bool = distance <= attack_range
-	
-	if in_range != was_in_range:
-		print("Enemy in range: ", in_range)
-		was_in_range = in_range
-	
-	if in_range and cooldown_remaining <= 0.0:
+	if not is_instance_valid(enemy) or not _can_attack(enemy):
+		enemy = _find_target()
+		if enemy != null:
+			print("Tower acquired target: ", enemy.name)
+	if enemy != null and cooldown_remaining <= 0.0:
 		enemy.take_damage(1)
 		cooldown_remaining = attack_interval
+
+func _can_attack(candidate: Enemy) -> bool:
+	if candidate.is_queued_for_deletion():
+		return false
+	
+	return global_position.distance_to(candidate.global_position) <= attack_range
+
+func _find_target() -> Enemy:
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var candidate := node as Enemy
+		if candidate != null and _can_attack(candidate):
+			return candidate
+	return null
