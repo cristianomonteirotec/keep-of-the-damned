@@ -8,7 +8,7 @@ const TOWER_COST: int = 2
 var enemies_to_spawn: int = 0
 var active_enemies: int = 0
 var wave_number: int = 0
-var fortress_health: int = 2
+var fortress_health: int = 10
 var coins: int = 0
 var build_spot_occupied: bool = false
 
