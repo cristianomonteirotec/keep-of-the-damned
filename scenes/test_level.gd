@@ -68,14 +68,23 @@ func _ready() -> void:
 		var start_button := $HUD/StartWaveButton as Button
 		start_button.custom_minimum_size = Vector2(240, 72)
 		start_button.add_theme_font_size_override("font_size", 26)
-		var health_label := $HUD/FortressHealthLabel as Label
-		health_label.add_theme_font_size_override("font_size", 26)
-		var restart_button := $HUD/RestartButton as Button
-		restart_button.custom_minimum_size = Vector2(240, 72)
-		restart_button.add_theme_font_size_override("font_size", 26)
 		var build_tower_button := $HUD/BuildTowerButton as Button
 		build_tower_button.custom_minimum_size = Vector2(240, 72)
 		build_tower_button.add_theme_font_size_override("font_size", 26)
+		var restart_button := $HUD/RestartButton as Button
+		restart_button.custom_minimum_size = Vector2(240, 72)
+		restart_button.add_theme_font_size_override("font_size", 26)
+		
+		build_tower_button.position.x = start_button.position.x + start_button.custom_minimum_size.x + 16.0
+		restart_button.position = Vector2(
+			start_button.position.x,
+			$HUD/CoinsLabel.position.y + 48.0
+		)
+		
+		var health_label := $HUD/FortressHealthLabel as Label
+		health_label.add_theme_font_size_override("font_size", 26)
+		var coins_label := $HUD/CoinsLabel as Label
+		coins_label.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
 		
 func _on_enemy_reached_gate() -> void:
