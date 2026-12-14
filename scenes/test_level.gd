@@ -2,12 +2,15 @@ extends Node3D
 
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
 const TOTAL_WAVES: int = 3
+const TOWER_SCENE: PackedScene = preload("res://scenes/tower.tscn")
+const TOWER_COST: int = 2
 
 var enemies_to_spawn: int = 0
 var active_enemies: int = 0
 var wave_number: int = 0
 var fortress_health: int = 2
 var coins: int = 0
+var build_spot_occupied: bool = false
 
 func spawn_enemy() -> void:
 	var spawn_marker := $EnemySpawn as Marker3D
@@ -70,6 +73,9 @@ func _ready() -> void:
 		var restart_button := $HUD/RestartButton as Button
 		restart_button.custom_minimum_size = Vector2(240, 72)
 		restart_button.add_theme_font_size_override("font_size", 26)
+		var build_tower_button := $HUD/BuildTowerButton as Button
+		build_tower_button.custom_minimum_size = Vector2(240, 72)
+		build_tower_button.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
 		
 func _on_enemy_reached_gate() -> void:
@@ -103,3 +109,15 @@ func _on_enemy_killed() -> void:
 
 func _update_coins_label() -> void:
 	$HUD/CoinsLabel.text = "Coins: " + str(coins)
+
+
+func _on_build_tower_button_pressed() -> void:
+	if build_spot_occupied or coins < TOWER_COST:
+		return
+	var new_tower := TOWER_SCENE.instantiate() as Tower
+	new_tower.position = $BuildSpot.position
+	add_child(new_tower)
+	build_spot_occupied = true
+	coins -= TOWER_COST
+	_update_coins_label()
+	$HUD/BuildTowerButton.disabled = true
