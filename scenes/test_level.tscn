@@ -6,6 +6,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_3p835"]
 size = Vector3(20, 0.2, 12)
 
+[sub_resource type="BoxMesh" id="BoxMesh_paw1w"]
+
 [node name="TestLevel" type="Node3D" unique_id=1972235906]
 script = ExtResource("1_j6w7d")
 
@@ -37,5 +39,36 @@ offset_right = 142.0
 offset_bottom = 81.0
 text = "Start Wave 1"
 
+[node name="FortressHealthLabel" type="Label" parent="HUD" unique_id=39006079]
+offset_left = 45.0
+offset_top = 150.0
+offset_right = 162.0
+offset_bottom = 173.0
+text = "Fortress HP: 10"
+
+[node name="RestartButton" type="Button" parent="HUD" unique_id=1037313851]
+process_mode = 3
+visible = false
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 156.0
+offset_bottom = 131.0
+text = "Restart"
+
+[node name="CoinsLabel" type="Label" parent="HUD" unique_id=877308060]
+offset_left = 45.0
+offset_top = 180.0
+offset_right = 106.0
+offset_bottom = 203.0
+text = "Coins: 0"
+
+[node name="Gate" type="Node3D" parent="." unique_id=1284847780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gate" unique_id=547932004]
+transform = Transform3D(0.4, 0, 0, 0, 3, 0, 0, 0, 4, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_paw1w")
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="HUD/StartWaveButton" to="." method="_on_start_wave_button_pressed"]
+[connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]

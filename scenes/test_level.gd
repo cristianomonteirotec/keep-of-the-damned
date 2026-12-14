@@ -6,13 +6,18 @@ const TOTAL_WAVES: int = 3
 var enemies_to_spawn: int = 0
 var active_enemies: int = 0
 var wave_number: int = 0
+var fortress_health: int = 2
+var coins: int = 0
 
 func spawn_enemy() -> void:
 	var spawn_marker := $EnemySpawn as Marker3D
 	var new_enemy := ENEMY_SCENE.instantiate() as Enemy
 	new_enemy.position = spawn_marker.position
+	new_enemy.target_x = $Gate.position.x
 	active_enemies += 1
 	new_enemy.tree_exited.connect(_on_enemy_exited)
+	new_enemy.reached_gate.connect(_on_enemy_reached_gate)
+	new_enemy.killed.connect(_on_enemy_killed)
 	add_child(new_enemy)
 	enemies_to_spawn -=1
 	_print_wave_status("Enemy spawned")
@@ -30,13 +35,16 @@ func _on_spawn_timer_timeout() -> void:
 func _on_enemy_exited() -> void:
 	active_enemies -= 1
 	_print_wave_status("Enemy left the field")
+	if fortress_health == 0:
+		return
 	if enemies_to_spawn == 0 and active_enemies == 0:
 		print("Wave ", wave_number, " complete!")
 		if wave_number < TOTAL_WAVES:
 			$HUD/StartWaveButton.text = "Start Wave " + str(wave_number + 1)
 			$HUD/StartWaveButton.disabled = false
 		else:
-			$HUD/StartWaveButton.text = "Playtest complete!"
+			$HUD/StartWaveButton.text = "Victory"
+			$HUD/RestartButton.show()
 			print("All waves complete!")
 
 func _print_wave_status(event: String) -> void:
@@ -52,7 +60,46 @@ func _on_start_wave_button_pressed() -> void:
 	$SpawnTimer.start()
 	
 func _ready() -> void:
+	_update_fortress_health_label()
 	if OS.has_feature("android"):
 		var start_button := $HUD/StartWaveButton as Button
 		start_button.custom_minimum_size = Vector2(240, 72)
 		start_button.add_theme_font_size_override("font_size", 26)
+		var health_label := $HUD/FortressHealthLabel as Label
+		health_label.add_theme_font_size_override("font_size", 26)
+		var restart_button := $HUD/RestartButton as Button
+		restart_button.custom_minimum_size = Vector2(240, 72)
+		restart_button.add_theme_font_size_override("font_size", 26)
+	_update_coins_label()
+		
+func _on_enemy_reached_gate() -> void:
+	if fortress_health == 0:
+		return
+	fortress_health = maxi(fortress_health - 1, 0)
+	_update_fortress_health_label()
+	print("Fortress HP: ", fortress_health)
+	if fortress_health == 0:
+		_end_run_in_defeat()
+	
+func _update_fortress_health_label() -> void:
+	$HUD/FortressHealthLabel.text = "Fortress HP: " + str(fortress_health)
+	
+func _end_run_in_defeat() -> void:
+	$SpawnTimer.stop()
+	$HUD/StartWaveButton.disabled = true
+	$HUD/StartWaveButton.text = "Game Over"
+	$HUD/RestartButton.show()
+	get_tree().paused = true
+
+
+func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+	
+func _on_enemy_killed() -> void:
+	coins += 1
+	_update_coins_label()
+	print("Coins: ", coins)
+
+func _update_coins_label() -> void:
+	$HUD/CoinsLabel.text = "Coins: " + str(coins)
