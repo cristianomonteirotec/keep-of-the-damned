@@ -1,8 +1,9 @@
 extends Node3D
 
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
-const TOTAL_WAVES: int = 3
 const TOWER_SCENE: PackedScene = preload("res://scenes/tower.tscn")
+const HEAVY_TOWER_SCENE: PackedScene = preload("res://scenes/heavy_tower.tscn")
+const TOTAL_WAVES: int = 3
 const TOWER_COST: int = 2
 
 var enemies_to_spawn: int = 0
@@ -122,9 +123,15 @@ func _update_coins_label() -> void:
 
 
 func _on_build_tower_button_pressed() -> void:
+	_buy_tower(TOWER_SCENE)
+	
+func _on_build_heavy_tower_button_pressed() -> void:
+	_buy_tower(HEAVY_TOWER_SCENE)
+
+func _buy_tower(tower_scene: PackedScene) -> void:
 	if build_spot_occupied or coins < TOWER_COST:
 		return
-	var new_tower := TOWER_SCENE.instantiate() as Tower
+	var new_tower := tower_scene.instantiate() as Tower
 	new_tower.position = $BuildSpot.position
 	add_child(new_tower)
 	build_spot_occupied = true

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://204dfi60jb28"]
+
+[ext_resource type="PackedScene" uid="uid://c5w5x1jkxcgox" path="res://scenes/tower.tscn" id="1_48fh2"]
+
+[node name="Tower" unique_id=1956860797 instance=ExtResource("1_48fh2")]
+attack_interval = 1.0
+damage = 2
