@@ -21,6 +21,7 @@ func spawn_enemy() -> void:
 	new_enemy.tree_exited.connect(_on_enemy_exited)
 	new_enemy.reached_gate.connect(_on_enemy_reached_gate)
 	new_enemy.killed.connect(_on_enemy_killed)
+	new_enemy.health += wave_number - 1
 	add_child(new_enemy)
 	enemies_to_spawn -=1
 	_print_wave_status("Enemy spawned")
@@ -58,7 +59,7 @@ func _on_start_wave_button_pressed() -> void:
 	$HUD/StartWaveButton.disabled = true
 	wave_number += 1
 	print("Wave ", wave_number, " started!")
-	enemies_to_spawn = 3
+	enemies_to_spawn = 3 + (wave_number - 1) * 2
 	spawn_enemy()
 	$SpawnTimer.start()
 	
