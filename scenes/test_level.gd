@@ -90,10 +90,16 @@ func _ready() -> void:
 			$HUD/CoinsLabel.position.y + 48.0
 		)
 		
+		var upgrade_tower_info_label := $HUD/UpgradeTowerInfoLabel as Label
+		upgrade_tower_info_label.add_theme_font_size_override("font_size", 26)
 		var health_label := $HUD/FortressHealthLabel as Label
 		health_label.add_theme_font_size_override("font_size", 26)
 		var coins_label := $HUD/CoinsLabel as Label
 		coins_label.add_theme_font_size_override("font_size", 26)
+		var build_tower_info_label := $HUD/BuildTowerInfoLabel as Label
+		build_tower_info_label.add_theme_font_size_override("font_size", 26)
+		var build_heavy_tower_info_label := $HUD/BuildHeavyTowerInfoLabel as Label
+		build_heavy_tower_info_label.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
 		
 func _on_enemy_reached_gate() -> void:
