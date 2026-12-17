@@ -71,18 +71,21 @@ func _ready() -> void:
 		var start_button := $HUD/StartWaveButton as Button
 		start_button.custom_minimum_size = Vector2(240, 72)
 		start_button.add_theme_font_size_override("font_size", 26)
-		var build_tower_button := $HUD/BuildTowerButton as Button
+		var build_tower_button := $HUD/TowerShop/ShopItems/BuildTowerButton as Button
 		build_tower_button.custom_minimum_size = Vector2(240, 72)
 		build_tower_button.add_theme_font_size_override("font_size", 26)
-		var build_heavy_tower_button := $HUD/BuildHeavyTowerButton as Button
+		var build_heavy_tower_button := $HUD/TowerShop/ShopItems/BuildHeavyTowerButton as Button
 		build_heavy_tower_button.custom_minimum_size = Vector2(240, 72)
 		build_heavy_tower_button.add_theme_font_size_override("font_size", 26)
 		var restart_button := $HUD/RestartButton as Button
 		restart_button.custom_minimum_size = Vector2(240, 72)
 		restart_button.add_theme_font_size_override("font_size", 26)
-		var upgrade_tower_button := $HUD/UpgradeTowerButton as Button
+		var upgrade_tower_button := $HUD/TowerShop/ShopItems/UpgradeTowerButton as Button
 		upgrade_tower_button.custom_minimum_size = Vector2(240, 72)
 		upgrade_tower_button.add_theme_font_size_override("font_size", 26)
+		var tower_shop_button := $HUD/TowerShopButton as Button
+		tower_shop_button.custom_minimum_size = Vector2(240, 72)
+		tower_shop_button.add_theme_font_size_override("font_size", 26)
 		
 		build_tower_button.position.x = start_button.position.x + start_button.custom_minimum_size.x + 16.0
 		restart_button.position = Vector2(
@@ -90,15 +93,15 @@ func _ready() -> void:
 			$HUD/CoinsLabel.position.y + 48.0
 		)
 		
-		var upgrade_tower_info_label := $HUD/UpgradeTowerInfoLabel as Label
-		upgrade_tower_info_label.add_theme_font_size_override("font_size", 26)
 		var health_label := $HUD/FortressHealthLabel as Label
 		health_label.add_theme_font_size_override("font_size", 26)
 		var coins_label := $HUD/CoinsLabel as Label
 		coins_label.add_theme_font_size_override("font_size", 26)
-		var build_tower_info_label := $HUD/BuildTowerInfoLabel as Label
+		var upgrade_tower_info_label := $HUD/TowerShop/ShopItems/UpgradeTowerInfoLabel as Label
+		upgrade_tower_info_label.add_theme_font_size_override("font_size", 26)
+		var build_tower_info_label := $HUD/TowerShop/ShopItems/BuildTowerInfoLabel as Label
 		build_tower_info_label.add_theme_font_size_override("font_size", 26)
-		var build_heavy_tower_info_label := $HUD/BuildHeavyTowerInfoLabel as Label
+		var build_heavy_tower_info_label := $HUD/TowerShop/ShopItems/BuildHeavyTowerInfoLabel as Label
 		build_heavy_tower_info_label.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
 		
@@ -150,8 +153,8 @@ func _buy_tower(tower_scene: PackedScene) -> void:
 	build_spot_occupied = true
 	coins -= TOWER_COST
 	_update_coins_label()
-	$HUD/BuildTowerButton.disabled = true
-	$HUD/BuildHeavyTowerButton.disabled = true
+	$HUD/TowerShop/ShopItems/BuildTowerButton.disabled = true
+	$HUD/TowerShop/ShopItems/BuildHeavyTowerButton.disabled = true
 
 
 func _on_upgrade_tower_button_pressed() -> void:
@@ -162,6 +165,15 @@ func _on_upgrade_tower_button_pressed() -> void:
 		return
 	coins -= UPGRADE_COST
 	_update_coins_label()
-	$HUD/UpgradeTowerButton.disabled = true
+	$HUD/TowerShop/ShopItems/UpgradeTowerButton.disabled = true
 	
 	
+
+
+func _on_tower_shop_button_pressed() -> void:
+	if $HUD/TowerShop.visible == false:
+		$HUD/TowerShop.visible = true
+		$HUD/TowerShopButton.text = "Hide Tower Shop"
+	else:
+		$HUD/TowerShop.visible = false
+		$HUD/TowerShopButton.text = "Tower Shop"

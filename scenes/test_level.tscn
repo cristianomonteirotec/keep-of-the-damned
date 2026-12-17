@@ -43,13 +43,6 @@ offset_right = 142.0
 offset_bottom = 81.0
 text = "Start Wave 1"
 
-[node name="FortressHealthLabel" type="Label" parent="HUD" unique_id=39006079]
-offset_left = 45.0
-offset_top = 150.0
-offset_right = 162.0
-offset_bottom = 173.0
-text = "Fortress HP: 10"
-
 [node name="RestartButton" type="Button" parent="HUD" unique_id=1037313851]
 process_mode = 3
 visible = false
@@ -59,6 +52,20 @@ offset_right = 156.0
 offset_bottom = 131.0
 text = "Restart"
 
+[node name="TowerShopButton" type="Button" parent="HUD" unique_id=10175601]
+offset_left = 166.0
+offset_top = 50.0
+offset_right = 265.0
+offset_bottom = 81.0
+text = "Tower Shop"
+
+[node name="FortressHealthLabel" type="Label" parent="HUD" unique_id=39006079]
+offset_left = 45.0
+offset_top = 150.0
+offset_right = 162.0
+offset_bottom = 173.0
+text = "Fortress HP: 10"
+
 [node name="CoinsLabel" type="Label" parent="HUD" unique_id=877308060]
 offset_left = 45.0
 offset_top = 180.0
@@ -66,48 +73,42 @@ offset_right = 106.0
 offset_bottom = 203.0
 text = "Coins: 0"
 
-[node name="BuildTowerButton" type="Button" parent="HUD" unique_id=117714127]
-offset_left = 170.0
-offset_top = 50.0
-offset_right = 338.0
-offset_bottom = 81.0
+[node name="TowerShop" type="PanelContainer" parent="HUD" unique_id=2141902371]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_bottom = 182.0
+grow_horizontal = 0
+
+[node name="ShopItems" type="VBoxContainer" parent="HUD/TowerShop" unique_id=1691053398]
+layout_mode = 2
+
+[node name="BuildTowerButton" type="Button" parent="HUD/TowerShop/ShopItems" unique_id=117714127]
+layout_mode = 2
 text = "Build Tower (2 coins)
 "
 
-[node name="BuildHeavyTowerButton" type="Button" parent="HUD" unique_id=1244273435]
-offset_left = 350.0
-offset_top = 50.0
-offset_right = 492.0
-offset_bottom = 81.0
-text = "Build Heavy Tower (2 coins)"
-
-[node name="UpgradeTowerButton" type="Button" parent="HUD" unique_id=995355196]
-offset_left = 582.0
-offset_top = 50.0
-offset_right = 774.0
-offset_bottom = 81.0
-text = "Upgrade Starting Tower"
-
-[node name="UpgradeTowerInfoLabel" type="Label" parent="HUD" unique_id=1048739074]
-offset_left = 602.0
-offset_top = 87.0
-offset_right = 755.0
-offset_bottom = 110.0
-text = "2 coins / +1 damage"
-
-[node name="BuildTowerInfoLabel" type="Label" parent="HUD" unique_id=892095903]
-offset_left = 175.0
-offset_top = 87.0
-offset_right = 338.0
-offset_bottom = 110.0
+[node name="BuildTowerInfoLabel" type="Label" parent="HUD/TowerShop/ShopItems" unique_id=892095903]
+layout_mode = 2
 text = "1 damage / 0.6 speed"
 
-[node name="BuildHeavyTowerInfoLabel" type="Label" parent="HUD" unique_id=1169533168]
-offset_left = 388.0
-offset_top = 87.0
-offset_right = 538.0
-offset_bottom = 110.0
+[node name="BuildHeavyTowerButton" type="Button" parent="HUD/TowerShop/ShopItems" unique_id=1244273435]
+layout_mode = 2
+text = "Build Heavy Tower (2 coins)"
+
+[node name="BuildHeavyTowerInfoLabel" type="Label" parent="HUD/TowerShop/ShopItems" unique_id=1169533168]
+layout_mode = 2
 text = "2 damage / 1 speed"
+
+[node name="UpgradeTowerButton" type="Button" parent="HUD/TowerShop/ShopItems" unique_id=995355196]
+layout_mode = 2
+text = "Upgrade Starting Tower"
+
+[node name="UpgradeTowerInfoLabel" type="Label" parent="HUD/TowerShop/ShopItems" unique_id=1048739074]
+layout_mode = 2
+text = "2 coins / +1 damage"
 
 [node name="Gate" type="Node3D" parent="." unique_id=1284847780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
@@ -119,6 +120,7 @@ mesh = SubResource("BoxMesh_paw1w")
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="HUD/StartWaveButton" to="." method="_on_start_wave_button_pressed"]
 [connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="HUD/BuildTowerButton" to="." method="_on_build_tower_button_pressed"]
-[connection signal="pressed" from="HUD/BuildHeavyTowerButton" to="." method="_on_build_heavy_tower_button_pressed"]
-[connection signal="pressed" from="HUD/UpgradeTowerButton" to="." method="_on_upgrade_tower_button_pressed"]
+[connection signal="pressed" from="HUD/TowerShopButton" to="." method="_on_tower_shop_button_pressed"]
+[connection signal="pressed" from="HUD/TowerShop/ShopItems/BuildTowerButton" to="." method="_on_build_tower_button_pressed"]
+[connection signal="pressed" from="HUD/TowerShop/ShopItems/BuildHeavyTowerButton" to="." method="_on_build_heavy_tower_button_pressed"]
+[connection signal="pressed" from="HUD/TowerShop/ShopItems/UpgradeTowerButton" to="." method="_on_upgrade_tower_button_pressed"]
