@@ -5,6 +5,7 @@ const TOWER_SCENE: PackedScene = preload("res://scenes/tower.tscn")
 const HEAVY_TOWER_SCENE: PackedScene = preload("res://scenes/heavy_tower.tscn")
 const TOTAL_WAVES: int = 3
 const TOWER_COST: int = 2
+const UPGRADE_COST: int = 2
 
 var enemies_to_spawn: int = 0
 var active_enemies: int = 0
@@ -73,9 +74,15 @@ func _ready() -> void:
 		var build_tower_button := $HUD/BuildTowerButton as Button
 		build_tower_button.custom_minimum_size = Vector2(240, 72)
 		build_tower_button.add_theme_font_size_override("font_size", 26)
+		var build_heavy_tower_button := $HUD/BuildHeavyTowerButton as Button
+		build_heavy_tower_button.custom_minimum_size = Vector2(240, 72)
+		build_heavy_tower_button.add_theme_font_size_override("font_size", 26)
 		var restart_button := $HUD/RestartButton as Button
 		restart_button.custom_minimum_size = Vector2(240, 72)
 		restart_button.add_theme_font_size_override("font_size", 26)
+		var upgrade_tower_button := $HUD/UpgradeTowerButton as Button
+		upgrade_tower_button.custom_minimum_size = Vector2(240, 72)
+		upgrade_tower_button.add_theme_font_size_override("font_size", 26)
 		
 		build_tower_button.position.x = start_button.position.x + start_button.custom_minimum_size.x + 16.0
 		restart_button.position = Vector2(
@@ -138,3 +145,17 @@ func _buy_tower(tower_scene: PackedScene) -> void:
 	coins -= TOWER_COST
 	_update_coins_label()
 	$HUD/BuildTowerButton.disabled = true
+	$HUD/BuildHeavyTowerButton.disabled = true
+
+
+func _on_upgrade_tower_button_pressed() -> void:
+	if coins < UPGRADE_COST:
+		return
+	var tower := $Tower as Tower
+	if not tower.apply_upgrade():
+		return
+	coins -= UPGRADE_COST
+	_update_coins_label()
+	$HUD/UpgradeTowerButton.disabled = true
+	
+	

@@ -5,6 +5,8 @@ extends Node3D
 @export var attack_range: float = 4.0
 @export var attack_interval : float = 0.6
 @export var damage: int = 1
+@export var upgrade_band: Node3D
+var is_upgraded: bool = false
 var enemy: Enemy
 var cooldown_remaining: float = 0.0
 
@@ -32,3 +34,11 @@ func _find_target() -> Enemy:
 		if candidate != null and _can_attack(candidate):
 			return candidate
 	return null
+
+func apply_upgrade() -> bool:
+	if is_upgraded == true:
+		return false
+	damage += 1
+	upgrade_band.show()
+	is_upgraded = true
+	return true

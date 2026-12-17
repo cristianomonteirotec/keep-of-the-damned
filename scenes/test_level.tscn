@@ -19,7 +19,7 @@ mesh = SubResource("BoxMesh_3p835")
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 12, 12)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=703737340]
-transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, 0, 0, 0)
+transform = Transform3D(0.9923319, 0.061800737, -0.107042015, 0, 0.8660254, 0.5, 0.123601474, -0.49616596, 0.85938466, 0, 0, 0)
 
 [node name="Tower" parent="." unique_id=1956860797 instance=ExtResource("2_paw1w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.78821)
@@ -79,7 +79,14 @@ offset_left = 350.0
 offset_top = 50.0
 offset_right = 492.0
 offset_bottom = 81.0
-text = "Buy Heavy Tower"
+text = "Buy Heavy Tower (2 coins)"
+
+[node name="UpgradeTowerButton" type="Button" parent="HUD" unique_id=995355196]
+offset_left = 570.0
+offset_top = 50.0
+offset_right = 762.0
+offset_bottom = 81.0
+text = "Upgrade Starting Tower (2 coins)"
 
 [node name="Gate" type="Node3D" parent="." unique_id=1284847780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
@@ -93,3 +100,4 @@ mesh = SubResource("BoxMesh_paw1w")
 [connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="HUD/BuildTowerButton" to="." method="_on_build_tower_button_pressed"]
 [connection signal="pressed" from="HUD/BuildHeavyTowerButton" to="." method="_on_build_heavy_tower_button_pressed"]
+[connection signal="pressed" from="HUD/UpgradeTowerButton" to="." method="_on_upgrade_tower_button_pressed"]

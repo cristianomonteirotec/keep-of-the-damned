@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cx2gftcryesln" path="res://scenes/tower.gd" id="1_2x682"]
 [ext_resource type="PackedScene" uid="uid://c7aap7olmwku0" path="res://assets/models/tower.glb" id="2_ay4al"]
+[ext_resource type="PackedScene" uid="uid://be13145comp1t" path="res://assets/models/tower_upgrade_band.glb" id="3_ktxwe"]
 
-[node name="Tower" type="Node3D" unique_id=1956860797]
+[node name="Tower" type="Node3D" unique_id=1956860797 node_paths=PackedStringArray("upgrade_band")]
 script = ExtResource("1_2x682")
+upgrade_band = NodePath("tower/UpgradeBand")
 
 [node name="tower" parent="." unique_id=772324126 instance=ExtResource("2_ay4al")]
 transform = Transform3D(-3.715468e-08, 0, 0.85, 0, 1, 0, -0.85, 0, -3.715468e-08, 0, 0, 0)
+
+[node name="UpgradeBand" parent="tower" unique_id=129450828 instance=ExtResource("3_ktxwe")]
+visible = false
