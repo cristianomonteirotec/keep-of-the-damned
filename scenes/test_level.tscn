@@ -36,12 +36,20 @@ wait_time = 5.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1671353765]
 
-[node name="StartWaveButton" type="Button" parent="HUD" unique_id=1690736549]
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 142.0
-offset_bottom = 81.0
+[node name="TopButtons" type="HBoxContainer" parent="HUD" unique_id=1751659833]
+offset_left = 30.0
+offset_top = 15.0
+offset_right = 251.0
+offset_bottom = 55.0
+theme_override_constants/separation = 16
+
+[node name="StartWaveButton" type="Button" parent="HUD/TopButtons" unique_id=1690736549]
+layout_mode = 2
 text = "Start Wave 1"
+
+[node name="TowerShopButton" type="Button" parent="HUD/TopButtons" unique_id=10175601]
+layout_mode = 2
+text = "Tower Shop"
 
 [node name="RestartButton" type="Button" parent="HUD" unique_id=1037313851]
 process_mode = 3
@@ -51,13 +59,6 @@ offset_top = 100.0
 offset_right = 156.0
 offset_bottom = 131.0
 text = "Restart"
-
-[node name="TowerShopButton" type="Button" parent="HUD" unique_id=10175601]
-offset_left = 166.0
-offset_top = 50.0
-offset_right = 265.0
-offset_bottom = 81.0
-text = "Tower Shop"
 
 [node name="FortressHealthLabel" type="Label" parent="HUD" unique_id=39006079]
 offset_left = 45.0
@@ -118,9 +119,9 @@ transform = Transform3D(0.4, 0, 0, 0, 3, 0, 0, 0, 4, 0, 1.5, 0)
 mesh = SubResource("BoxMesh_paw1w")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
-[connection signal="pressed" from="HUD/StartWaveButton" to="." method="_on_start_wave_button_pressed"]
+[connection signal="pressed" from="HUD/TopButtons/StartWaveButton" to="." method="_on_start_wave_button_pressed"]
+[connection signal="pressed" from="HUD/TopButtons/TowerShopButton" to="." method="_on_tower_shop_button_pressed"]
 [connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="HUD/TowerShopButton" to="." method="_on_tower_shop_button_pressed"]
 [connection signal="pressed" from="HUD/TowerShop/ShopItems/BuildTowerButton" to="." method="_on_build_tower_button_pressed"]
 [connection signal="pressed" from="HUD/TowerShop/ShopItems/BuildHeavyTowerButton" to="." method="_on_build_heavy_tower_button_pressed"]
 [connection signal="pressed" from="HUD/TowerShop/ShopItems/UpgradeTowerButton" to="." method="_on_upgrade_tower_button_pressed"]

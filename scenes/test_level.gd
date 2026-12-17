@@ -46,10 +46,10 @@ func _on_enemy_exited() -> void:
 	if enemies_to_spawn == 0 and active_enemies == 0:
 		print("Wave ", wave_number, " complete!")
 		if wave_number < TOTAL_WAVES:
-			$HUD/StartWaveButton.text = "Start Wave " + str(wave_number + 1)
-			$HUD/StartWaveButton.disabled = false
+			$HUD/TopButtons/StartWaveButton.text = "Start Wave " + str(wave_number + 1)
+			$HUD/TopButtons/StartWaveButton.disabled = false
 		else:
-			$HUD/StartWaveButton.text = "Victory"
+			$HUD/TopButtons/StartWaveButton.text = "Victory"
 			$HUD/RestartButton.show()
 			print("All waves complete!")
 
@@ -58,7 +58,7 @@ func _print_wave_status(event: String) -> void:
 
 
 func _on_start_wave_button_pressed() -> void:
-	$HUD/StartWaveButton.disabled = true
+	$HUD/TopButtons/StartWaveButton.disabled = true
 	wave_number += 1
 	print("Wave ", wave_number, " started!")
 	enemies_to_spawn = 3 + (wave_number - 1) * 2
@@ -68,7 +68,7 @@ func _on_start_wave_button_pressed() -> void:
 func _ready() -> void:
 	_update_fortress_health_label()
 	if OS.has_feature("android"):
-		var start_button := $HUD/StartWaveButton as Button
+		var start_button := $HUD/TopButtons/StartWaveButton as Button
 		start_button.custom_minimum_size = Vector2(240, 72)
 		start_button.add_theme_font_size_override("font_size", 26)
 		var build_tower_button := $HUD/TowerShop/ShopItems/BuildTowerButton as Button
@@ -83,7 +83,7 @@ func _ready() -> void:
 		var upgrade_tower_button := $HUD/TowerShop/ShopItems/UpgradeTowerButton as Button
 		upgrade_tower_button.custom_minimum_size = Vector2(240, 72)
 		upgrade_tower_button.add_theme_font_size_override("font_size", 26)
-		var tower_shop_button := $HUD/TowerShopButton as Button
+		var tower_shop_button := $HUD/TopButtons/TowerShopButton as Button
 		tower_shop_button.custom_minimum_size = Vector2(240, 72)
 		tower_shop_button.add_theme_font_size_override("font_size", 26)
 		
@@ -119,8 +119,8 @@ func _update_fortress_health_label() -> void:
 	
 func _end_run_in_defeat() -> void:
 	$SpawnTimer.stop()
-	$HUD/StartWaveButton.disabled = true
-	$HUD/StartWaveButton.text = "Game Over"
+	$HUD/TopButtons/StartWaveButton.disabled = true
+	$HUD/TopButtons/StartWaveButton.text = "Game Over"
 	$HUD/RestartButton.show()
 	get_tree().paused = true
 
@@ -173,7 +173,7 @@ func _on_upgrade_tower_button_pressed() -> void:
 func _on_tower_shop_button_pressed() -> void:
 	if $HUD/TowerShop.visible == false:
 		$HUD/TowerShop.visible = true
-		$HUD/TowerShopButton.text = "Hide Tower Shop"
+		$HUD/TopButtons/TowerShopButton.text = "Hide Tower Shop"
 	else:
 		$HUD/TowerShop.visible = false
-		$HUD/TowerShopButton.text = "Tower Shop"
+		$HUD/TopButtons/TowerShopButton.text = "Tower Shop"
