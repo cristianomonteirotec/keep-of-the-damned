@@ -7,12 +7,15 @@ const TOTAL_WAVES: int = 3
 const TOWER_COST: int = 2
 const UPGRADE_COST: int = 2
 
+@onready var placement_manager: PlacementManager = $PlacementManager
+
 var enemies_to_spawn: int = 0
 var active_enemies: int = 0
 var wave_number: int = 0
 var fortress_health: int = 10
-var coins: int = 0
+var coins: int = 4
 var build_spot_occupied: bool = false
+var starting_tower: Tower
 
 func spawn_enemy() -> void:
 	var spawn_marker := $EnemySpawn as Marker3D
@@ -102,7 +105,8 @@ func _ready() -> void:
 		var build_heavy_tower_info_label := $HUD/TowerShop/ShopItems/BuildHeavyTowerInfoLabel as Label
 		build_heavy_tower_info_label.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
-		
+	placement_manager.placement_requested.connect(_on_placement_requested)
+
 func _on_enemy_reached_gate() -> void:
 	if fortress_health == 0:
 		return
@@ -135,22 +139,24 @@ func _update_coins_label() -> void:
 	$HUD/CoinsLabel.text = "Coins: " + str(coins)
 
 func _on_build_tower_button_pressed() -> void:
-	_buy_tower(TOWER_SCENE)
+	placement_manager.begin_placement(TOWER_SCENE)
+	$HUD/PlacementControls.show()
 	
 func _on_build_heavy_tower_button_pressed() -> void:
-	_buy_tower(HEAVY_TOWER_SCENE)
+	placement_manager.begin_placement(HEAVY_TOWER_SCENE)
+	$HUD/PlacementControls.show()
 
-func _buy_tower(tower_scene: PackedScene) -> void:
-	if build_spot_occupied or coins < TOWER_COST:
-		return
+func _buy_tower(tower_scene: PackedScene, placement_position: Vector3) -> bool:
+	if coins < TOWER_COST:
+		return false
 	var new_tower := tower_scene.instantiate() as Tower
-	new_tower.position = $BuildSpot.position
+	new_tower.position = to_local(placement_position)
 	add_child(new_tower)
-	build_spot_occupied = true
+	if starting_tower == null:
+		starting_tower = new_tower
 	coins -= TOWER_COST
 	_update_coins_label()
-	$HUD/TowerShop/ShopItems/BuildTowerButton.disabled = true
-	$HUD/TowerShop/ShopItems/BuildHeavyTowerButton.disabled = true
+	return true
 
 func _on_upgrade_tower_button_pressed() -> void:
 	if coins < UPGRADE_COST:
@@ -169,3 +175,17 @@ func _on_tower_shop_button_pressed() -> void:
 	else:
 		$HUD/TowerShop.visible = false
 		$HUD/TopButtons/TowerShopButton.text = "Tower Shop"
+
+
+func _on_confirm_placement_button_pressed() -> void:
+	placement_manager.confirmn_placement()
+
+
+func _on_cancel_placement_button_pressed() -> void:
+	placement_manager.cancel_placement()
+	$HUD/PlacementControls.hide()
+
+func _on_placement_requested(tower_scene: PackedScene, placement_position : Vector3) -> void:
+	if _buy_tower(tower_scene, placement_position):
+		placement_manager.cancel_placement()
+		$HUD/PlacementControls.hide

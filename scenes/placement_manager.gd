@@ -1,4 +1,8 @@
+class_name PlacementManager
+
 extends Node3D
+
+signal placement_requested(tower_scene: PackedScene, placement_position: Vector3)
 
 @onready var placement_preview: Node3D = $PlacementPreview
 @onready var footprint_check: ShapeCast3D = $PlacementPreview/FootprintCheck
@@ -8,6 +12,7 @@ extends Node3D
 var pending_click: Vector2
 var has_pending_click: bool = false
 var is_placement_valid: bool = false
+var selected_tower_scene: PackedScene
 
 @export_flags_3d_physics var ground_mask: int = 2
 
@@ -15,6 +20,8 @@ var is_placement_valid: bool = false
 @export var ground_collider: CollisionShape3D
 
 func _unhandled_input(event: InputEvent) -> void:
+	if selected_tower_scene == null:
+		return
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			pending_click = event.position
@@ -75,6 +82,26 @@ func _is_inside_ground(ground_position: Vector3) -> bool:
 	var inside_z: bool = absf(ground_position.z) <= max_z
 	
 	return inside_x and inside_z
+
+func begin_placement(tower_scene: PackedScene) -> void:
+	selected_tower_scene = tower_scene
+	is_placement_valid = false
+	has_pending_click = false
+	placement_preview.hide()
+
+func cancel_placement() -> void:
+	selected_tower_scene = null
+	is_placement_valid = false
+	has_pending_click = false
+	placement_preview.hide()
+
+func confirmn_placement() -> void:
+	if selected_tower_scene == null or not is_placement_valid or has_pending_click:
+		return
+	placement_requested.emit(
+		selected_tower_scene,
+		placement_preview.global_position
+	)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
