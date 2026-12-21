@@ -12,6 +12,7 @@ var is_placement_valid: bool = false
 @export_flags_3d_physics var ground_mask: int = 2
 
 @export var camera: Camera3D
+@export var ground_collider: CollisionShape3D
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -61,8 +62,18 @@ func _physics_process(_delta: float) -> void:
 	has_pending_click = false
 
 func _is_inside_ground(ground_position: Vector3) -> bool:
-	var inside_x: bool = absf(ground_position.x) <= 14.0
-	var inside_z: bool = absf(ground_position.z) <= 9.0
+	# Retrieve collision shapes
+	var ground_box: BoxShape3D = ground_collider.shape as BoxShape3D
+	var footprint_box : BoxShape3D = footprint_check.shape as BoxShape3D
+	
+	# Calculate placement boundaries
+	var max_x: float = (ground_box.size.x - footprint_box.size.x) / 2.0
+	var max_z: float = (ground_box.size.z - footprint_box.size.z) / 2.0
+	
+	# Validate the position
+	var inside_x: bool = absf(ground_position.x) <= max_x
+	var inside_z: bool = absf(ground_position.z) <= max_z
+	
 	return inside_x and inside_z
 
 # Called when the node enters the scene tree for the first time.
