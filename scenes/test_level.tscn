@@ -2,11 +2,22 @@
 
 [ext_resource type="Script" uid="uid://clrpwf0kj4an8" path="res://scenes/test_level.gd" id="1_j6w7d"]
 [ext_resource type="PackedScene" uid="uid://c5w5x1jkxcgox" path="res://scenes/tower.tscn" id="2_paw1w"]
+[ext_resource type="Script" uid="uid://48w84vg34xne" path="res://scenes/placement_manager.gd" id="3_j6w7d"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3p835"]
-size = Vector3(20, 0.2, 12)
+size = Vector3(30, 0.2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_paw1w"]
+size = Vector3(30, 0.2, 20)
 
 [sub_resource type="BoxMesh" id="BoxMesh_paw1w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6w7d"]
+albedo_color = Color(0.4117647, 0.34117648, 0.2784314, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_paw1w"]
+material = SubResource("StandardMaterial3D_j6w7d")
+size = Vector2(28, 3)
 
 [node name="TestLevel" type="Node3D" unique_id=1972235906]
 script = ExtResource("1_j6w7d")
@@ -15,8 +26,14 @@ script = ExtResource("1_j6w7d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_3p835")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=747445860]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=627464373]
+shape = SubResource("BoxShape3D_paw1w")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1427614473]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 12, 12)
+transform = Transform3D(1, 0, 0, 0, 0.55919284, 0.8290375, 0, -0.8290375, 0.55919284, 0, 18, 12)
+fov = 60.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=703737340]
 transform = Transform3D(0.9923319, 0.061800737, -0.107042015, 0, 0.8660254, 0.5, 0.123601474, -0.49616596, 0.85938466, 0, 0, 0)
@@ -29,7 +46,7 @@ attack_interval = 1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -2.78821)
 
 [node name="EnemySpawn" type="Marker3D" parent="." unique_id=596882936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 0)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=398396415]
 wait_time = 5.0
@@ -112,11 +129,18 @@ layout_mode = 2
 text = "2 coins / +1 damage"
 
 [node name="Gate" type="Node3D" parent="." unique_id=1284847780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Gate" unique_id=547932004]
 transform = Transform3D(0.4, 0, 0, 0, 3, 0, 0, 0, 4, 0, 1.5, 0)
 mesh = SubResource("BoxMesh_paw1w")
+
+[node name="EnemyRoad" type="MeshInstance3D" parent="." unique_id=936815624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, 0)
+mesh = SubResource("PlaneMesh_paw1w")
+
+[node name="PlacementManager" type="Node3D" parent="." unique_id=1637951040]
+script = ExtResource("3_j6w7d")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="HUD/TopButtons/StartWaveButton" to="." method="_on_start_wave_button_pressed"]

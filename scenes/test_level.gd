@@ -32,7 +32,6 @@ func spawn_enemy() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-
 func _on_spawn_timer_timeout() -> void:
 	spawn_enemy()
 	if enemies_to_spawn == 0:
@@ -55,7 +54,6 @@ func _on_enemy_exited() -> void:
 
 func _print_wave_status(event: String) -> void:
 	print(event, " | Left to spawn: ", enemies_to_spawn, " | Active ", active_enemies)
-
 
 func _on_start_wave_button_pressed() -> void:
 	$HUD/TopButtons/StartWaveButton.disabled = true
@@ -124,7 +122,6 @@ func _end_run_in_defeat() -> void:
 	$HUD/RestartButton.show()
 	get_tree().paused = true
 
-
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
@@ -136,7 +133,6 @@ func _on_enemy_killed() -> void:
 
 func _update_coins_label() -> void:
 	$HUD/CoinsLabel.text = "Coins: " + str(coins)
-
 
 func _on_build_tower_button_pressed() -> void:
 	_buy_tower(TOWER_SCENE)
@@ -156,7 +152,6 @@ func _buy_tower(tower_scene: PackedScene) -> void:
 	$HUD/TowerShop/ShopItems/BuildTowerButton.disabled = true
 	$HUD/TowerShop/ShopItems/BuildHeavyTowerButton.disabled = true
 
-
 func _on_upgrade_tower_button_pressed() -> void:
 	if coins < UPGRADE_COST:
 		return
@@ -167,9 +162,6 @@ func _on_upgrade_tower_button_pressed() -> void:
 	_update_coins_label()
 	$HUD/TowerShop/ShopItems/UpgradeTowerButton.disabled = true
 	
-	
-
-
 func _on_tower_shop_button_pressed() -> void:
 	if $HUD/TowerShop.visible == false:
 		$HUD/TowerShop.visible = true
