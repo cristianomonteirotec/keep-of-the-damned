@@ -14,6 +14,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			pending_click = event.position
 			has_pending_click = true
+	elif event is InputEventMouseMotion:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			pending_click = event.position
+			has_pending_click = true
 
 func _physics_process(_delta: float) -> void:
 	if not has_pending_click:
