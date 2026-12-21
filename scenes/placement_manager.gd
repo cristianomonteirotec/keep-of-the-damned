@@ -3,6 +3,7 @@ class_name PlacementManager
 extends Node3D
 
 signal placement_requested(tower_scene: PackedScene, placement_position: Vector3)
+signal preview_updated(world_position: Vector3, valid: bool, preview_visible: bool)
 
 @onready var placement_preview: Node3D = $PlacementPreview
 @onready var footprint_check: ShapeCast3D = $PlacementPreview/FootprintCheck
@@ -57,13 +58,17 @@ func _physics_process(_delta: float) -> void:
 		placement_preview.show()
 		footprint_check.force_shapecast_update()
 		is_placement_valid = not footprint_check.is_colliding() and _is_inside_ground(ground_position)
+		
 		if is_placement_valid:
 			preview_material.albedo_color = Color.GREEN
 		else:
 			preview_material.albedo_color = Color.RED
+		
+		preview_updated.emit(ground_position, is_placement_valid, true)
 	else:
 		is_placement_valid = false
 		placement_preview.hide()
+		preview_updated.emit(placement_preview.global_position, false, false)
 	
 	
 	has_pending_click = false
@@ -88,20 +93,23 @@ func begin_placement(tower_scene: PackedScene) -> void:
 	is_placement_valid = false
 	has_pending_click = false
 	placement_preview.hide()
+	preview_updated.emit(placement_preview.global_position, false, false)
 
 func cancel_placement() -> void:
 	selected_tower_scene = null
 	is_placement_valid = false
 	has_pending_click = false
 	placement_preview.hide()
+	preview_updated.emit(placement_preview.global_position, false, false)
 
-func confirmn_placement() -> void:
+func confirm_placement() -> void:
 	if selected_tower_scene == null or not is_placement_valid or has_pending_click:
 		return
 	placement_requested.emit(
 		selected_tower_scene,
 		placement_preview.global_position
 	)
+	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

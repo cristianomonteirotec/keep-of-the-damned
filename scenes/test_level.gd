@@ -14,8 +14,8 @@ var active_enemies: int = 0
 var wave_number: int = 0
 var fortress_health: int = 10
 var coins: int = 4
-var build_spot_occupied: bool = false
 var starting_tower: Tower
+
 
 func spawn_enemy() -> void:
 	var spawn_marker := $EnemySpawn as Marker3D
@@ -106,6 +106,7 @@ func _ready() -> void:
 		build_heavy_tower_info_label.add_theme_font_size_override("font_size", 26)
 	_update_coins_label()
 	placement_manager.placement_requested.connect(_on_placement_requested)
+	placement_manager.preview_updated.connect(_on_preview_updated)
 
 func _on_enemy_reached_gate() -> void:
 	if fortress_health == 0:
@@ -161,8 +162,9 @@ func _buy_tower(tower_scene: PackedScene, placement_position: Vector3) -> bool:
 func _on_upgrade_tower_button_pressed() -> void:
 	if coins < UPGRADE_COST:
 		return
-	var tower := $Tower as Tower
-	if not tower.apply_upgrade():
+	if not is_instance_valid(starting_tower):
+		return
+	if not starting_tower.apply_upgrade():
 		return
 	coins -= UPGRADE_COST
 	_update_coins_label()
@@ -178,7 +180,7 @@ func _on_tower_shop_button_pressed() -> void:
 
 
 func _on_confirm_placement_button_pressed() -> void:
-	placement_manager.confirmn_placement()
+	placement_manager.confirm_placement()
 
 
 func _on_cancel_placement_button_pressed() -> void:
@@ -188,4 +190,12 @@ func _on_cancel_placement_button_pressed() -> void:
 func _on_placement_requested(tower_scene: PackedScene, placement_position : Vector3) -> void:
 	if _buy_tower(tower_scene, placement_position):
 		placement_manager.cancel_placement()
-		$HUD/PlacementControls.hide
+		$HUD/PlacementControls.hide()
+
+func _on_preview_updated(world_position: Vector3, valid: bool, preview_visible: bool) -> void:
+	$HUD/PlacementControls/ConfirmPlacementButton.disabled = not valid
+	if not preview_visible:
+		return
+	var screen_position: Vector2 = $Camera3D.unproject_position(world_position)
+	var controls: HBoxContainer = $HUD/PlacementControls
+	controls.position = screen_position - Vector2(controls.size.x / 2.0, controls.size.y + 35.0)
