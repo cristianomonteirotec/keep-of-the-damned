@@ -48,14 +48,22 @@ func _physics_process(_delta: float) -> void:
 		placement_preview.global_position = ground_position
 		placement_preview.show()
 		footprint_check.force_shapecast_update()
-		is_placement_valid = not footprint_check.is_colliding()
+		is_placement_valid = not footprint_check.is_colliding() and _is_inside_ground(ground_position)
 		if is_placement_valid:
 			preview_material.albedo_color = Color.GREEN
 		else:
 			preview_material.albedo_color = Color.RED
+	else:
+		is_placement_valid = false
+		placement_preview.hide()
 	
 	
 	has_pending_click = false
+
+func _is_inside_ground(ground_position: Vector3) -> bool:
+	var inside_x: bool = absf(ground_position.x) <= 14.0
+	var inside_z: bool = absf(ground_position.z) <= 9.0
+	return inside_x and inside_z
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
