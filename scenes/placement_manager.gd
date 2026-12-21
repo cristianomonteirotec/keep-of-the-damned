@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var placement_preview: Node3D = $PlacementPreview
+
 var pending_click: Vector2
 var has_pending_click: bool = false
 
@@ -32,9 +34,11 @@ func _physics_process(_delta: float) -> void:
 	# Execute the query
 	var hit: Dictionary = space_state.intersect_ray(query)
 	
-	# Print the result
+	# Update placement preview
 	if not hit.is_empty():
-		print(hit["position"])
+		var ground_position: Vector3 = hit["position"]
+		placement_preview.global_position = ground_position
+		placement_preview.show()
 	
 	has_pending_click = false
 
