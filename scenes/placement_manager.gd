@@ -1,9 +1,13 @@
 extends Node3D
 
 @onready var placement_preview: Node3D = $PlacementPreview
+@onready var footprint_check: ShapeCast3D = $PlacementPreview/FootprintCheck
+@onready var preview_model: MeshInstance3D = $PlacementPreview/Model
+@onready var preview_material: StandardMaterial3D = preview_model.get_active_material(0) as StandardMaterial3D
 
 var pending_click: Vector2
 var has_pending_click: bool = false
+var is_placement_valid: bool = false
 
 @export_flags_3d_physics var ground_mask: int = 2
 
@@ -43,6 +47,13 @@ func _physics_process(_delta: float) -> void:
 		var ground_position: Vector3 = hit["position"]
 		placement_preview.global_position = ground_position
 		placement_preview.show()
+		footprint_check.force_shapecast_update()
+		is_placement_valid = not footprint_check.is_colliding()
+		if is_placement_valid:
+			preview_material.albedo_color = Color.GREEN
+		else:
+			preview_material.albedo_color = Color.RED
+	
 	
 	has_pending_click = false
 
