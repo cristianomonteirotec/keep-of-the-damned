@@ -19,6 +19,13 @@ albedo_color = Color(0.4117647, 0.34117648, 0.2784314, 1)
 material = SubResource("StandardMaterial3D_j6w7d")
 size = Vector2(28, 3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4b8f"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tmr53"]
+material = SubResource("StandardMaterial3D_x4b8f")
+size = Vector3(2, 0.05, 2)
+
 [node name="TestLevel" type="Node3D" unique_id=1972235906]
 script = ExtResource("1_j6w7d")
 
@@ -27,6 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_3p835")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=747445860]
+collision_layer = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=627464373]
 shape = SubResource("BoxShape3D_paw1w")
@@ -139,8 +147,16 @@ mesh = SubResource("BoxMesh_paw1w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, 0)
 mesh = SubResource("PlaneMesh_paw1w")
 
-[node name="PlacementManager" type="Node3D" parent="." unique_id=1637951040]
+[node name="PlacementManager" type="Node3D" parent="." unique_id=1637951040 node_paths=PackedStringArray("camera")]
 script = ExtResource("3_j6w7d")
+camera = NodePath("../Camera3D")
+
+[node name="PlacementPreview" type="Node3D" parent="PlacementManager" unique_id=729588829]
+visible = false
+
+[node name="Model" type="MeshInstance3D" parent="PlacementManager/PlacementPreview" unique_id=132984917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_tmr53")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="HUD/TopButtons/StartWaveButton" to="." method="_on_start_wave_button_pressed"]

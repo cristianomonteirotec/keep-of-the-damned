@@ -1,5 +1,42 @@
 extends Node3D
 
+var pending_click: Vector2
+var has_pending_click: bool = false
+
+@export_flags_3d_physics var ground_mask: int = 2
+
+@export var camera: Camera3D
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			pending_click = event.position
+			has_pending_click = true
+
+func _physics_process(_delta: float) -> void:
+	if not has_pending_click:
+		return
+		
+	# Calculate ray origin, direction and end
+	var ray_origin: Vector3 = camera.project_ray_origin(pending_click)
+	var ray_direction: Vector3 = camera.project_ray_normal(pending_click)
+	var ray_end: Vector3 = ray_origin + ray_direction * 100.0
+	
+	# Access the physics world
+	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	
+	# Create the query
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	query.collision_mask = ground_mask
+	
+	# Execute the query
+	var hit: Dictionary = space_state.intersect_ray(query)
+	
+	# Print the result
+	if not hit.is_empty():
+		print(hit["position"])
+	
+	has_pending_click = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
