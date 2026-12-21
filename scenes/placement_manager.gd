@@ -9,6 +9,11 @@ signal preview_updated(world_position: Vector3, valid: bool, preview_visible: bo
 @onready var footprint_check: ShapeCast3D = $PlacementPreview/FootprintCheck
 @onready var preview_model: MeshInstance3D = $PlacementPreview/Model
 @onready var preview_material: StandardMaterial3D = preview_model.get_active_material(0) as StandardMaterial3D
+@onready var range_indicator: MeshInstance3D = $PlacementPreview/RangeIndicator
+@onready var ghost_material: ShaderMaterial = $PlacementPreview/GhostTower/Cube.material_override as ShaderMaterial
+@onready var range_material: ShaderMaterial = range_indicator.get_active_material(0) as ShaderMaterial
+@onready var button_anchor: Marker3D = $PlacementPreview/ButtonAnchor
+
 
 var pending_click: Vector2
 var has_pending_click: bool = false
@@ -61,10 +66,14 @@ func _physics_process(_delta: float) -> void:
 		
 		if is_placement_valid:
 			preview_material.albedo_color = Color.GREEN
+			ghost_material.set_shader_parameter("ghost_color", Color.GREEN)
+			range_material.set_shader_parameter("range_color", Color.GREEN)
 		else:
 			preview_material.albedo_color = Color.RED
+			ghost_material.set_shader_parameter("ghost_color", Color.RED)
+			range_material.set_shader_parameter("range_color", Color.RED)
 		
-		preview_updated.emit(ground_position, is_placement_valid, true)
+		preview_updated.emit(button_anchor.global_position, is_placement_valid, true)
 	else:
 		is_placement_valid = false
 		placement_preview.hide()
@@ -94,6 +103,10 @@ func begin_placement(tower_scene: PackedScene) -> void:
 	has_pending_click = false
 	placement_preview.hide()
 	preview_updated.emit(placement_preview.global_position, false, false)
+	var tower := tower_scene.instantiate() as Tower
+	var diameter: float = tower.attack_range * 2.0
+	range_indicator.scale = Vector3(diameter, 1.0, diameter)
+	tower.free()
 
 func cancel_placement() -> void:
 	selected_tower_scene = null

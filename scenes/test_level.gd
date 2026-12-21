@@ -198,4 +198,9 @@ func _on_preview_updated(world_position: Vector3, valid: bool, preview_visible: 
 		return
 	var screen_position: Vector2 = $Camera3D.unproject_position(world_position)
 	var controls: HBoxContainer = $HUD/PlacementControls
-	controls.position = screen_position - Vector2(controls.size.x / 2.0, controls.size.y + 35.0)
+	
+	var desired_position: Vector2 = screen_position - Vector2(controls.size.x / 2.0, controls.size.y + 10.0)
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+
+	controls.position.x = clampf(desired_position.x, 10.0, viewport_size.x - controls.size.x - 10.0)
+	controls.position.y = clampf(desired_position.y, 10.0, viewport_size.y - controls.size.y - 10.0)
