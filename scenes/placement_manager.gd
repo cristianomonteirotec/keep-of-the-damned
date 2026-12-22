@@ -124,6 +124,9 @@ func confirm_placement() -> void:
 	)
 	
 
+func is_placing() -> bool:
+	return selected_tower_scene != null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

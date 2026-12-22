@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c7aap7olmwku0" path="res://assets/models/tower.glb" id="3_tmr53"]
 [ext_resource type="Shader" uid="uid://x7cu48oevsdy" path="res://shaders/tower_range.gdshader" id="3_x4b8f"]
 [ext_resource type="Shader" uid="uid://fnxqse2tbpnm" path="res://shaders/ghost_tower.gdshader" id="4_tmr53"]
+[ext_resource type="Script" uid="uid://er3frm4amljj" path="res://scenes/tower_selection_manager.gd" id="6_qcd3b"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3p835"]
 size = Vector3(30, 0.2, 20)
@@ -219,6 +220,11 @@ mesh = SubResource("PlaneMesh_j6w7d")
 
 [node name="ButtonAnchor" type="Marker3D" parent="PlacementManager/PlacementPreview" unique_id=193233969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2384086, 0)
+
+[node name="TowerSelectionManager" type="Node3D" parent="." unique_id=984417953 node_paths=PackedStringArray("camera", "placement_manager")]
+script = ExtResource("6_qcd3b")
+camera = NodePath("../Camera3D")
+placement_manager = NodePath("../PlacementManager")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="HUD/PlacementControls/ConfirmPlacementButton" to="." method="_on_confirm_placement_button_pressed"]
